@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   Tailwind v4 theme tokens
+───────────────────────────────────────────── */
+@theme {
+  --color-bg-primary: #020812;
+  --color-bg-secondary: #060e1f;
+  --color-bg-card: #0a1628;
+  --color-bg-glass: rgba(10, 22, 40, 0.70);
+
+  --color-accent-cyan: #00d4ff;
+  --color-accent-blue: #0066ff;
+  --color-accent-purple: #7c3aed;
+  --color-accent-orange: #ff6b2b;
+  --color-accent-green: #00ff87;
+  --color-accent-yellow: #ffd700;
+
+  --color-text-primary: #e8f0fe;
+  --color-text-secondary: #8ba0c4;
+  --color-text-muted: #4a6080;
+
+  --color-border-subtle: rgba(0, 212, 255, 0.10);
+  --color-border-glow: rgba(0, 212, 255, 0.30);
+
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ─────────────────────────────────────────────
+   Base reset
+───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-secondary); }
+::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 3px; }
+
+/* ─────────────────────────────────────────────
+   Keyframes (used via Tailwind animate-* or inline)
+───────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,212,255,0.2); }
+  50%       { box-shadow: 0 0 30px rgba(0,212,255,0.5), 0 0 60px rgba(0,212,255,0.2); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes dash { to { stroke-dashoffset: -100; } }
+
+/* Expose as Tailwind animation utilities */
+@theme {
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-fade-up: fade-in-up 0.7s ease forwards;
+  --animate-blink: blink 1.5s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 20s linear infinite;
+  --animate-pulse-glow: pulse-glow 2.5s ease-in-out infinite;
+}
